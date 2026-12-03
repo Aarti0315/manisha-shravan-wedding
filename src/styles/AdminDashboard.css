@@ -1,0 +1,359 @@
+/* ================================================================
+   ADMIN DASHBOARD CSS
+   ================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ── Wrapper ─────────────────────────────────────────────────── */
+.admin-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #FFF0F5 0%, #FFF8F0 50%, #FFF3E8 100%);
+  font-family: 'Inter', sans-serif;
+  color: #3A2420;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  box-sizing: border-box;
+}
+
+.admin-dashboard {
+  align-items: stretch;
+  justify-content: flex-start;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+/* ── Login Card ──────────────────────────────────────────────── */
+.admin-login-card {
+  background: rgba(255, 252, 240, 0.95);
+  border: 1.5px solid rgba(201, 168, 76, 0.25);
+  border-radius: 20px;
+  padding: 48px 40px;
+  max-width: 440px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(201, 168, 76, 0.12), 0 4px 16px rgba(58, 36, 32, 0.06);
+  text-align: center;
+}
+
+.admin-login-ornament {
+  font-size: 1.5rem;
+  color: #C9A84C;
+  margin-bottom: 16px;
+}
+
+.admin-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #3A2420;
+  margin: 0 0 6px;
+}
+
+.admin-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  color: #6B4F4F;
+  font-style: italic;
+  margin: 0 0 20px;
+}
+
+.admin-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.4), transparent);
+  margin: 20px 0;
+}
+
+.admin-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #6B4F4F;
+  text-align: left;
+  margin-bottom: 6px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.admin-input {
+  width: 100%;
+  padding: 13px 18px;
+  border: 1.5px solid rgba(201, 168, 76, 0.35);
+  border-radius: 50px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: #3A2420;
+  background: #FFFCF0;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  box-sizing: border-box;
+  margin-bottom: 16px;
+}
+
+.admin-input:focus {
+  border-color: #C9A84C;
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.12);
+}
+
+.admin-token-row {
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+.admin-token-hint {
+  font-size: 0.72rem;
+  color: #9B7878;
+  margin: -8px 0 16px;
+  line-height: 1.5;
+}
+
+.admin-btn {
+  display: block;
+  width: 100%;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, #C9A84C, #E8D5A3, #C9A84C);
+  color: #3A2420;
+  border: none;
+  border-radius: 50px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(201, 168, 76, 0.3);
+  letter-spacing: 0.03em;
+}
+
+.admin-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(201, 168, 76, 0.4);
+}
+
+.admin-error {
+  color: #C0392B;
+  font-size: 0.85rem;
+  margin: -8px 0 12px;
+  text-align: left;
+}
+
+.admin-hint {
+  font-size: 0.72rem;
+  color: #9B7878;
+  margin-top: 16px;
+  line-height: 1.5;
+}
+
+/* ── Loading ──────────────────────────────────────────────────── */
+.admin-loading {
+  text-align: center;
+  color: #6B4F4F;
+}
+
+.admin-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(201, 168, 76, 0.2);
+  border-top-color: #C9A84C;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Dashboard Header ────────────────────────────────────────── */
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1.5px solid rgba(201, 168, 76, 0.2);
+}
+
+.admin-logout-btn {
+  padding: 9px 22px;
+  background: transparent;
+  border: 1.5px solid rgba(201, 168, 76, 0.5);
+  border-radius: 50px;
+  color: #6B4F4F;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.admin-logout-btn:hover {
+  background: rgba(201, 168, 76, 0.1);
+  color: #3A2420;
+}
+
+/* ── Notice ──────────────────────────────────────────────────── */
+.admin-notice {
+  background: rgba(255, 243, 180, 0.6);
+  border: 1.5px solid rgba(201, 168, 76, 0.4);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 28px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.admin-notice-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin: 0 0 10px;
+  color: #3A2420;
+}
+
+.admin-notice ol {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.admin-notice a {
+  color: #C9A84C;
+  text-decoration: underline;
+}
+
+.admin-notice code {
+  background: rgba(201, 168, 76, 0.15);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  font-family: 'Courier New', monospace;
+}
+
+/* ── Stats ───────────────────────────────────────────────────── */
+.admin-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.admin-stat-card {
+  background: rgba(255, 252, 240, 0.95);
+  border: 1.5px solid rgba(201, 168, 76, 0.2);
+  border-radius: 16px;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(201, 168, 76, 0.08);
+}
+
+.admin-stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #C9A84C;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.admin-stat-label {
+  font-size: 0.78rem;
+  color: #6B4F4F;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── Table ───────────────────────────────────────────────────── */
+.admin-table-wrap {
+  background: rgba(255, 252, 240, 0.95);
+  border: 1.5px solid rgba(201, 168, 76, 0.2);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(201, 168, 76, 0.08);
+  margin-bottom: 24px;
+}
+
+.admin-section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #3A2420;
+  padding: 20px 24px 16px;
+  margin: 0;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+}
+
+.admin-empty {
+  padding: 40px 24px;
+  text-align: center;
+  color: #9B7878;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.admin-table th {
+  background: rgba(201, 168, 76, 0.1);
+  color: #3A2420;
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 20px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+.admin-table td {
+  padding: 13px 20px;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+  color: #3A2420;
+  vertical-align: middle;
+}
+
+.admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table tr:hover td {
+  background: rgba(201, 168, 76, 0.04);
+}
+
+.admin-guest-name {
+  font-weight: 500;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+}
+
+.admin-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  background: rgba(144, 238, 144, 0.3);
+  border: 1px solid rgba(60, 160, 60, 0.3);
+  color: #2d7a2d;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* ── Footer ──────────────────────────────────────────────────── */
+.admin-footer {
+  font-size: 0.75rem;
+  color: #9B7878;
+  text-align: center;
+  padding-top: 8px;
+  line-height: 1.6;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .admin-login-card { padding: 32px 24px; }
+  .admin-stats-row { grid-template-columns: repeat(2, 1fr); }
+  .admin-table { font-size: 0.8rem; }
+  .admin-table th, .admin-table td { padding: 10px 12px; }
+}

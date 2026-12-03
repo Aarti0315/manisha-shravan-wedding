@@ -1,0 +1,307 @@
+/* ══ Scratch Card Page — Pastel Blush & Champagne Gold ══ */
+
+/* CSS Custom Properties (supplement global vars) */
+:root {
+  --blush-light: #FDDDE6;
+  --blush-mid: #F5C0C8;
+  --champagne: #C9A84C;
+  --champagne-light: #E8D5A3;
+  --champagne-pale: rgba(201,168,76,0.12);
+  --champagne-border: #E8C17A;
+  --ivory-warm: #FFFCF0;
+  --text-dark: #3A2420;
+  --text-medium: rgba(58,36,32,0.65);
+}
+
+/* ── Full-screen wrapper ── */
+.scratch-wrapper {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #FDDDE6 0%, #FFF3E8 50%, #FFFCF0 100%);
+}
+
+/* Decorative background layer */
+.scratch-bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(245,192,200,0.3) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 70%, rgba(255,203,164,0.25) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle marigold corner accents via ::before on wrapper */
+.scratch-wrapper::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 4% 6%,  rgba(255,183,77,0.18) 0%,  transparent 18%),
+    radial-gradient(circle at 96% 6%,  rgba(255,183,77,0.15) 0%, transparent 15%),
+    radial-gradient(circle at 4% 96%, rgba(255,183,77,0.15) 0%, transparent 15%),
+    radial-gradient(circle at 96% 96%, rgba(255,183,77,0.18) 0%, transparent 18%),
+    radial-gradient(circle at 50% 100%, rgba(245,192,200,0.2) 0%, transparent 30%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Content ── */
+.scratch-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 100px 24px 60px;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ── Intro block ── */
+.scratch-intro {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scratch-teaser {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--champagne);
+  letter-spacing: 0.12em;
+  font-style: italic;
+}
+
+.scratch-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  color: var(--text-dark);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.scratch-instruction {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  color: var(--text-medium);
+  letter-spacing: 0.06em;
+  font-style: italic;
+}
+
+/* ── Scratch card container ── */
+
+.scratch-card-container {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  position: relative;
+  border: 2px solid #E8C17A;
+  border-radius: 20px;
+  box-shadow:
+    0 20px 60px rgba(201,168,76,0.25),
+    0 4px 20px rgba(201,168,76,0.12);
+  overflow: hidden;
+  background: #FFFEF8;
+}
+
+
+/* Inner ornamental dotted border via ::before */
+.scratch-card-container::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1.5px dotted rgba(201,168,76,0.45);
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── Date revealed beneath scratch surface ── */
+.date-beneath {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 24px;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.date-beneath-day {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--text-medium);
+  letter-spacing: 0.1em;
+}
+
+.date-beneath-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  font-weight: 700;
+  color: var(--champagne);
+  line-height: 1;
+  text-shadow: 0 2px 16px rgba(201,168,76,0.3);
+}
+
+.date-beneath-month {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  color: var(--text-dark);
+  letter-spacing: 0.04em;
+}
+
+.date-beneath-year {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--text-medium);
+  letter-spacing: 0.1em;
+}
+
+/* ── Canvas ── */
+.scratch-canvas {
+  display: block;
+  position: relative;
+  z-index: 2;
+  border-radius: 16px;
+  transition: opacity 0.5s ease;
+  user-select: none;
+  cursor: crosshair;
+  width: 100%;
+}
+
+.scratch-canvas.faded {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+/* ── Progress bar ── */
+
+.scratch-progress {
+  height: 4px;
+  background: rgba(201,168,76,0.15);
+  border-radius: 2px;
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 12px;
+  margin: 0;
+  z-index: 11;
+  overflow: hidden;
+}
+
+
+.scratch-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #C9A84C, #E8D5A3);
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+
+/* ── Celebration message ── */
+.celebration-msg {
+  background: linear-gradient(135deg, rgba(253,221,230,0.85) 0%, rgba(255,243,232,0.9) 100%);
+  border: 1.5px solid #E8C17A;
+  border-radius: 20px;
+  padding: 32px;
+  text-align: center;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 20px 48px rgba(201,168,76,0.22),
+    0 4px 16px rgba(201,168,76,0.12);
+  max-width: 400px;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.celebration-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--champagne);
+  margin-bottom: 10px;
+  letter-spacing: 0.03em;
+}
+
+.celebration-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--text-medium);
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.celebration-date {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--champagne);
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.celebration-day {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--text-medium);
+  letter-spacing: 0.08em;
+}
+
+/* ── Fireworks ── */
+.firework {
+  position: fixed;
+  pointer-events: none;
+  z-index: 100;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+}
+
+.firework-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  animation: fw-fly 1.2s ease-out forwards;
+  transform-origin: 0 24px;
+}
+
+@keyframes fw-fly {
+  0%   { transform: rotate(var(--rot, 0deg)) translateY(0) scale(1); opacity: 1; }
+  100% { transform: rotate(var(--rot, 0deg)) translateY(-120px) scale(0); opacity: 0; }
+}
+
+/* Particle rotation offsets — champagne gold palette */
+.firework-particle:nth-child(1)  { --rot: 0deg;   background: #E8C17A; }
+.firework-particle:nth-child(2)  { --rot: 30deg;  background: #F5C0C8; }
+.firework-particle:nth-child(3)  { --rot: 60deg;  background: #C9A84C; }
+.firework-particle:nth-child(4)  { --rot: 90deg;  background: #FFD6E0; }
+.firework-particle:nth-child(5)  { --rot: 120deg; background: #E8D5A3; }
+.firework-particle:nth-child(6)  { --rot: 150deg; background: #F5C0C8; }
+.firework-particle:nth-child(7)  { --rot: 180deg; background: #C9A84C; }
+.firework-particle:nth-child(8)  { --rot: 210deg; background: #FFB7C5; }
+.firework-particle:nth-child(9)  { --rot: 240deg; background: #E8C17A; }
+.firework-particle:nth-child(10) { --rot: 270deg; background: #F5C0C8; }
+.firework-particle:nth-child(11) { --rot: 300deg; background: #C9A84C; }
+.firework-particle:nth-child(12) { --rot: 330deg; background: #E8D5A3; }
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .scratch-heading { font-size: 1.7rem; }
+  .scratch-card-container { max-width: 100%;box-sizing: border-box; }
+  .date-beneath-number { font-size: 4rem; }
+  .celebration-msg { padding: 24px 20px; }
+  .celebration-date { font-size: 1.6rem; }
+}

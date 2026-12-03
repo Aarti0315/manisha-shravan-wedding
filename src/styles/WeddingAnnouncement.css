@@ -1,0 +1,449 @@
+/* ── Wedding Announcement — Pastel Romance ──────── */
+
+.announcement-wrapper {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Background */
+.ann-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(245,192,200,0.5) 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 15%, rgba(255,203,164,0.4) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 90%, rgba(232,213,163,0.3) 0%, transparent 50%),
+    linear-gradient(165deg, #FFF8F4 0%, #FFF3E8 40%, #FFF8FC 70%, #FFFCF0 100%);
+}
+
+.ann-bg-flowers {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 5% 50%, rgba(245,192,200,0.25) 0%, transparent 15%),
+    radial-gradient(circle at 95% 50%, rgba(255,203,164,0.25) 0%, transparent 15%),
+    radial-gradient(circle at 50% 5%, rgba(212,184,224,0.2) 0%, transparent 20%);
+  pointer-events: none;
+}
+
+/* Corner decorations */
+.ann-corner {
+  position: fixed;
+  width: 160px;
+  height: 160px;
+  z-index: 3;
+  pointer-events: none;
+  background: none;
+}
+.ann-corner::before,
+.ann-corner::after {
+  content: '';
+  position: absolute;
+  background: linear-gradient(45deg, rgba(201,168,76,0.4), rgba(201,168,76,0.1));
+  border-radius: 2px;
+}
+.ann-corner-tl { top: 16px; left: 16px; }
+.ann-corner-tr { top: 16px; right: 16px; transform: scaleX(-1); }
+.ann-corner-bl { bottom: 16px; left: 16px; transform: scaleY(-1); }
+.ann-corner-br { bottom: 16px; right: 16px; transform: scale(-1); }
+.ann-corner::before { width: 60px; height: 2px; top: 0; left: 0; }
+.ann-corner::after  { width: 2px; height: 60px; top: 0; left: 0; background: linear-gradient(180deg, rgba(201,168,76,0.4), rgba(201,168,76,0.1)); }
+
+/* Petals */
+.ann-petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+.ann-petal {
+  position: absolute;
+  top: -20px;
+  border-radius: 50% 0 50% 0;
+  animation: annPetal linear infinite;
+  opacity: 0.65;
+}
+@keyframes annPetal {
+  0%   { transform: translateY(-10px) rotate(0deg) translateX(0); opacity: 0; }
+  8%   { opacity: 0.65; }
+  85%  { opacity: 0.4; }
+  100% { transform: translateY(110vh) rotate(600deg) translateX(45px); opacity: 0; }
+}
+
+/* Sparkles */
+.ann-sparkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.ann-sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--champagne-gold);
+  border-radius: 50%;
+  animation: sparkleTwinkle 2.5s ease-in-out infinite;
+  opacity: 0;
+}
+.ann-sparkle::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: rgba(201,168,76,0.3);
+}
+@keyframes sparkleTwinkle {
+  0%,100% { opacity: 0; transform: scale(0.5); }
+  50%      { opacity: 0.9; transform: scale(1.2); }
+}
+
+/* Content */
+.ann-content {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px 60px;
+}
+
+/* Main card */
+.ann-card {
+  max-width: 660px;
+  width: 100%;
+  padding: 48px 48px;
+  background: rgba(255,252,240,0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(201,168,76,0.3);
+  box-shadow:
+    0 20px 60px rgba(58,36,32,0.08),
+    0 0 0 6px rgba(255,252,240,0.5),
+    0 0 80px rgba(245,192,200,0.15);
+  border-radius: 20px;
+  text-align: center;
+  position: relative;
+}
+
+/* Top ornament */
+.ann-top-ornament,
+.ann-bottom-ornament {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.ann-bottom-ornament { margin-top: 16px; margin-bottom: 0; }
+.ann-orn-svg { max-width: 300px; width: 100%; height: auto; }
+
+/* Om */
+.ann-om {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+/* Blessing */
+.ann-blessing-en {
+  font-family: var(--font-elegant);
+  font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+  color: var(--text-medium);
+  letter-spacing: 0.06em;
+  font-style: italic;
+  margin-bottom: 4px;
+}
+.ann-blessing-hi {
+  font-family: var(--font-hindi);
+  font-size: clamp(0.82rem, 2vw, 0.95rem);
+  color: var(--text-light);
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+
+/* Couple frame */
+.ann-couple-frame {
+  margin: 16px auto;
+  max-width: 320px;
+  width: 100%;
+}
+
+.ann-couple-frame-inner {
+  position: relative;
+  border-radius: 12px;
+  overflow: visible;
+}
+
+/* Floral arch SVG above photo */
+.ann-frame-arch {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+.ann-arch-svg { width: 100%; height: auto; }
+
+/* Photo */
+.ann-couple-photo {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 3px solid rgba(201,168,76,0.4);
+  box-shadow:
+    0 12px 40px rgba(58,36,32,0.12),
+    0 0 0 8px rgba(255,252,240,0.6),
+    0 0 0 9px rgba(201,168,76,0.2);
+}
+
+.ann-couple-photo-wrap {
+  overflow: hidden;
+  border: 3px solid rgba(201,168,76,0.4);
+  border-radius: 12px;
+  background: var(--ivory);
+  box-shadow: 0 12px 40px rgba(58,36,32,0.12), 0 0 0 8px rgba(255,252,240,0.6);
+}
+.ann-couple-photo-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 78%;
+}
+.ann-photo-credit {
+  padding: 8px 12px;
+  color: var(--text-light);
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  letter-spacing: 0.02em;
+}
+.ann-photo-credit a {
+  color: var(--champagne-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Frame decorative border */
+.ann-frame-border {
+  position: absolute;
+  inset: -6px;
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+/* Frame corners */
+.ann-frame-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+.ann-frame-corner::before,
+.ann-frame-corner::after {
+  content: '';
+  position: absolute;
+  background: var(--champagne-gold);
+  border-radius: 2px;
+}
+.ann-frame-corner::before { width: 20px; height: 2.5px; top: 0; left: 0; }
+.ann-frame-corner::after  { width: 2.5px; height: 20px; top: 0; left: 0; }
+.ann-fc-tl { top: -10px; left: -10px; }
+.ann-fc-tr { top: -10px; right: -10px; transform: scaleX(-1); }
+.ann-fc-bl { bottom: -10px; left: -10px; transform: scaleY(-1); }
+.ann-fc-br { bottom: -10px; right: -10px; transform: scale(-1); }
+
+/* Floral separator */
+.ann-floral-sep {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0;
+}
+.ann-sep-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.5), transparent);
+}
+
+/* Names */
+.ann-names-block { margin: 8px 0 4px; }
+
+.ann-couple-names {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  line-height: 1.1;
+}
+
+.ann-bride-name {
+  color: #C82037;
+  text-shadow: 0 2px 20px rgba(200,32,55,0.2);
+}
+
+.ann-ampersand {
+  font-family: var(--font-elegant);
+  color: var(--champagne-gold);
+  font-size: 1.3em;
+  font-style: italic;
+  font-weight: 300;
+}
+
+.ann-groom-name {
+  color: var(--champagne-dark);
+  text-shadow: 0 2px 20px rgba(155,122,40,0.2);
+}
+
+.ann-names-hindi {
+  font-family: var(--font-hindi);
+  font-size: 0.95rem;
+  color: var(--text-light);
+  margin-top: 6px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+}
+
+/* Tagline */
+.ann-tagline {
+  font-family: var(--font-elegant);
+  font-size: clamp(1rem, 2.8vw, 1.3rem);
+  color: var(--text-medium);
+  font-style: italic;
+  margin: 16px 0;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}
+
+/* Mystery / date teaser */
+.ann-mystery {
+  background: linear-gradient(135deg, rgba(245,192,200,0.2), rgba(255,203,164,0.2));
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 12px;
+  padding: 18px 24px;
+  margin: 20px 0;
+}
+.ann-mystery-label {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--champagne-gold);
+  margin-bottom: 10px;
+}
+.ann-mystery-dots {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 1.5rem;
+  color: var(--champagne-gold);
+  margin-bottom: 8px;
+  animation: mystPulse 2s ease-in-out infinite;
+}
+@keyframes mystPulse {
+  0%,100% { opacity: 0.4; }
+  50%      { opacity: 1; }
+}
+.ann-mystery-hint {
+  font-family: var(--font-elegant);
+  font-size: 0.88rem;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+/* CTA */
+.ann-cta {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .ann-card { padding: 32px 20px; border-radius: 14px; }
+  .ann-couple-names { font-size: 1.8rem; gap: 10px; }
+  .ann-couple-frame { max-width: 260px; }
+  .ann-content { padding: 90px 12px 50px; }
+  .ann-corner { width: 100px; height: 100px; }
+}
+
+/* Royal couple names above the image */
+.ann-names-above-image {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.8rem, 6vw, 4rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0 24px;
+}
+
+.ann-names-above-image .ann-bride-name {
+  color: #B65C70;
+  text-shadow: 0 2px 12px rgba(182, 92, 112, 0.15);
+}
+
+.ann-names-above-image .ann-amp {
+  color: #C9A84C;
+  font-family: Georgia, serif;
+  font-size: 1.15em;
+  font-style: italic;
+}
+
+.ann-names-above-image .ann-groom-name {
+  color: #A47B32;
+  text-shadow: 0 2px 12px rgba(164, 123, 50, 0.15);
+}
+
+@media (max-width: 600px) {
+  .ann-names-above-image {
+    font-size: clamp(2.3rem, 9vw, 3rem);
+    gap: 8px;
+  }
+}
+
+
+
+/* ── Complete Original Wedding Artwork ── */
+
+.ann-couple-frame {
+  width: 100%;
+  max-width: 420px;
+  margin: 18px auto 24px;
+}
+
+.ann-couple-photo-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+@media (max-width: 600px) {
+  .ann-couple-frame {
+    max-width: 340px;
+  }
+}
+

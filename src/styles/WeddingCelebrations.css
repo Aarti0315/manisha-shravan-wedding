@@ -1,0 +1,870 @@
+/* ── Wedding Celebrations ────────────────────────── */
+
+.celebrations-wrapper {
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Background */
+.cel-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 10% 10%, rgba(245,192,200,0.4) 0%, transparent 40%),
+    radial-gradient(ellipse at 90% 90%, rgba(255,203,164,0.35) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 50%, rgba(255,240,160,0.2) 0%, transparent 60%),
+    linear-gradient(165deg, #FFF8F4 0%, #FFFCF0 50%, #FFF8F4 100%);
+}
+
+/* Petals */
+.cel-petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+.cel-petal-item {
+  position: absolute;
+  top: -20px;
+  border-radius: 50% 0 50% 0;
+  animation: celPetal linear infinite;
+  opacity: 0.65;
+}
+@keyframes celPetal {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  8%   { opacity: 0.65; }
+  100% { transform: translateY(110vh) rotate(600deg) translateX(40px); opacity: 0; }
+}
+
+/* Hanging flowers */
+.cel-hanging {
+  position: fixed;
+  top: 56px;
+  left: 0; right: 0;
+  height: 80px;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+  z-index: 3;
+}
+.cel-hang-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: hangSway 3s ease-in-out infinite;
+}
+.cel-hang-item:nth-child(even) { animation-delay: -1.5s; }
+.cel-hang-string {
+  width: 1.5px;
+  height: 30px;
+  background: rgba(201,168,76,0.4);
+}
+.cel-hang-flower {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFD700 0%, #FF8C00 100%);
+  box-shadow: 0 0 8px rgba(255,140,0,0.4);
+}
+.cel-hang-0 .cel-hang-flower { background: radial-gradient(circle, #FFD700 0%, #FF8C00 100%); }
+.cel-hang-1 .cel-hang-flower { background: radial-gradient(circle, #F5C0C8 0%, #E8A598 100%); }
+.cel-hang-2 .cel-hang-flower { background: radial-gradient(circle, #FFCBA4 0%, #E8A070 100%); }
+.cel-hang-3 .cel-hang-flower { background: radial-gradient(circle, #D4B8E0 0%, #A880C0 100%); }
+.cel-hang-4 .cel-hang-flower { background: radial-gradient(circle, #FFD700 0%, #FF8C00 100%); }
+.cel-hang-5 .cel-hang-flower { background: radial-gradient(circle, #FDDDE6 0%, #F5C0C8 100%); }
+.cel-hang-6 .cel-hang-flower { background: radial-gradient(circle, #B5C4B1 0%, #8AA080 100%); }
+.cel-hang-7 .cel-hang-flower { background: radial-gradient(circle, #FFD700 0%, #FF8C00 100%); }
+
+@keyframes hangSway {
+  0%,100% { transform: rotate(-6deg) translateY(0); }
+  50%      { transform: rotate(6deg) translateY(-2px); }
+}
+
+/* Content */
+.cel-content {
+  position: relative;
+  z-index: 10;
+  padding: 100px 20px 60px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Header */
+.cel-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.cel-header-ornament {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.cel-orn-svg { max-width: 320px; width: 100%; height: auto; }
+
+.cel-label {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--champagne-gold);
+  margin-bottom: 8px;
+}
+.cel-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.cel-subheading {
+  font-family: var(--font-elegant);
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: var(--text-medium);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+.cel-label-hindi {
+  font-family: var(--font-hindi);
+  font-size: 0.95rem;
+  color: var(--text-light);
+  font-weight: 300;
+}
+
+/* Cards grid */
+.cel-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+  margin-bottom: 40px;
+}
+
+/* Individual card */
+.cel-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(255,252,240,0.9);
+  border: 1px solid rgba(201,168,76,0.2);
+  box-shadow: 0 12px 40px rgba(58,36,32,0.08), 0 2px 8px rgba(58,36,32,0.04);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.cel-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(58,36,32,0.14), 0 4px 16px rgba(58,36,32,0.06);
+}
+
+/* Main wedding card */
+.cel-card-main {
+  grid-column: 1 / -1;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+/* Card pastel bg */
+.cel-card-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 120px;
+  opacity: 0.4;
+}
+
+/* Decor SVG */
+.cel-card-decor-wrap {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 100px;
+  height: 70px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.cel-card-decor { width: 100%; height: 100%; }
+
+/* Date badge */
+.cel-date-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #fff;
+  min-width: 56px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+.cel-date-badge-num {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.cel-date-badge-mon {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.9;
+}
+.cel-date-badge-yr {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  opacity: 0.75;
+}
+
+/* Card content */
+.cel-card-content {
+  position: relative;
+  padding: 90px 24px 28px;
+  z-index: 2;
+}
+
+.cel-card-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.cel-card-title-block { margin-bottom: 12px; }
+
+.cel-card-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.cel-card-title-hindi {
+  font-family: var(--font-hindi);
+  font-size: 0.85rem;
+  color: var(--text-light);
+  font-weight: 300;
+}
+
+/* Meta pills */
+.cel-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.cel-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 20px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--text-medium);
+}
+
+.cel-card-desc {
+  font-family: var(--font-elegant);
+  font-size: 1rem;
+  color: var(--text-medium);
+  font-style: italic;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+/* Details list */
+.cel-card-details {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+}
+.cel-card-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: var(--text-medium);
+  padding: 4px 0;
+}
+.cel-detail-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Directions link */
+.cel-directions-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--champagne-dark);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(155,122,40,0.3);
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.cel-directions-link:hover {
+  color: var(--champagne-gold);
+  border-color: var(--champagne-gold);
+}
+
+/* Main card gold border */
+.cel-card-gold-border {
+  position: absolute;
+  inset: -1px;
+  border-radius: 20px;
+  border: 2px solid rgba(201,168,76,0.4);
+  pointer-events: none;
+  box-shadow: inset 0 0 30px rgba(201,168,76,0.05);
+}
+
+/* Nav CTAs */
+.cel-nav-cta {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .cel-cards { grid-template-columns: 1fr; }
+  .cel-card-main { max-width: 100%; }
+  .cel-content { padding: 90px 12px 50px; }
+  .cel-card-content { padding: 90px 18px 22px; }
+  .cel-hanging { display: none; }
+}
+
+/* Ceremony-by-ceremony pages */
+.celebrations-wrapper .cel-bg {
+  transition: background 0.5s ease;
+}
+.celebrations-wrapper[data-ceremony="haldi"] .cel-bg {
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(255,205,85,0.5) 0%, transparent 36%),
+    radial-gradient(ellipse at 88% 78%, rgba(242,150,177,0.42) 0%, transparent 40%),
+    linear-gradient(145deg, #FFF8D9 0%, #FFF0E8 52%, #FDE4EA 100%);
+}
+.celebrations-wrapper[data-ceremony="sangeet"] .cel-bg {
+  background:
+    radial-gradient(ellipse at 10% 12%, rgba(230,194,106,0.38) 0%, transparent 38%),
+    radial-gradient(ellipse at 90% 85%, rgba(156,91,67,0.18) 0%, transparent 42%),
+    linear-gradient(145deg, #FFF8E4 0%, #F7E7C3 52%, #F1D9B6 100%);
+}
+.celebrations-wrapper[data-ceremony="wedding"] .cel-bg {
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(245,192,200,0.4) 0%, transparent 40%),
+    radial-gradient(ellipse at 88% 78%, rgba(201,168,76,0.3) 0%, transparent 42%),
+    linear-gradient(145deg, #FFF8F4 0%, #FFF3E8 52%, #F9E7D2 100%);
+}
+
+.cel-header-ornament { color: var(--event-accent, var(--champagne-gold)); }
+.cel-header { margin-bottom: 24px; }
+.cel-label { color: var(--event-accent, var(--champagne-gold)); }
+.cel-heading { margin-bottom: 12px; }
+.cel-subheading { max-width: 680px; margin: 0 auto 8px; line-height: 1.5; }
+
+.cel-progress {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  max-width: 740px;
+  margin: 0 auto 26px;
+  border: 1px solid rgba(155,122,40,0.18);
+  border-radius: 999px;
+  padding: 6px;
+  background: rgba(255,252,240,0.7);
+  box-shadow: 0 8px 28px rgba(58,36,32,0.06);
+}
+.cel-progress-step {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-medium);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+.cel-progress-number { color: var(--champagne-dark); font-size: 0.68rem; }
+.cel-progress-step.active {
+  background: var(--event-accent);
+  color: #fff;
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--event-accent) 32%, transparent);
+}
+.cel-progress-step.active .cel-progress-number { color: rgba(255,255,255,0.78); }
+
+.cel-event-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  align-items: stretch;
+  gap: clamp(24px, 4vw, 52px);
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid color-mix(in srgb, var(--event-accent) 28%, white);
+  border-radius: 26px;
+  background: rgba(255,252,240,0.82);
+  box-shadow: 0 24px 70px rgba(58,36,32,0.12), inset 0 1px 0 rgba(255,255,255,0.85);
+  backdrop-filter: blur(14px);
+}
+.cel-event-gallery {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  min-width: 0;
+}
+.cel-event-gallery.multi-photo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cel-event-photo {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid rgba(201,168,76,0.32);
+  border-radius: 18px;
+  background: var(--event-color);
+  box-shadow: 0 12px 28px rgba(58,36,32,0.12);
+}
+.cel-event-photo img {
+  display: block;
+  width: 100%;
+  height: clamp(250px, 35vw, 400px);
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+.cel-event-photo:hover img { transform: scale(1.04); }
+.cel-event-photo figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 24px 12px 10px;
+  background: linear-gradient(transparent, rgba(35,24,16,0.78));
+  color: #fff;
+  font: 0.65rem/1.4 var(--font-body);
+}
+.cel-event-photo figcaption a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cel-event-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px clamp(4px, 1.5vw, 20px);
+}
+.cel-event-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--event-accent);
+  font: 600 0.76rem var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.cel-event-kicker span:first-child { font-size: 1.55rem; }
+.cel-event-title {
+  margin: 12px 0 2px;
+  color: var(--text-dark);
+  font: 700 clamp(2rem, 4vw, 3.2rem)/1.08 var(--font-serif);
+}
+.cel-event-hindi {
+  color: var(--text-light);
+  font: 0.95rem var(--font-hindi);
+}
+.cel-event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 14px;
+}
+.cel-event-meta .cel-meta-pill {
+  border-color: color-mix(in srgb, var(--event-accent) 30%, white);
+  background: color-mix(in srgb, var(--event-color) 45%, white);
+}
+.cel-event-description {
+  color: var(--text-medium);
+  font: italic 1.18rem/1.6 var(--font-elegant);
+}
+.cel-event-rituals {
+  display: grid;
+  gap: 12px;
+  margin: 22px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--event-accent) 24%, white);
+}
+.cel-event-rituals li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text-medium);
+  font: 0.9rem/1.5 var(--font-body);
+}
+.cel-event-dot { color: var(--event-accent); font-size: 0.8rem; }
+.cel-event-details .cel-directions-link { margin-top: 20px; align-self: flex-start; }
+
+.cel-page-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  max-width: 1040px;
+  margin: 24px auto 0;
+}
+.cel-page-nav .btn-royal,
+.cel-page-nav .btn-outline {
+  min-width: 190px;
+  padding: 13px 22px;
+}
+.cel-page-count {
+  color: var(--text-medium);
+  font: 600 0.82rem var(--font-body);
+  letter-spacing: 0.12em;
+}
+.cel-page-count span { color: var(--champagne-gold); padding: 0 5px; }
+
+@media (max-width: 760px) {
+  .cel-event-card { grid-template-columns: 1fr; gap: 10px; }
+  .cel-event-photo img { height: min(58vw, 380px); }
+  .cel-event-details { padding: 18px 8px 12px; }
+}
+@media (max-width: 520px) {
+  .cel-progress-step { flex-direction: column; gap: 4px; padding: 9px 5px; font-size: 0.64rem; }
+  .cel-progress-number { font-size: 0.6rem; }
+  .cel-event-card { padding: 12px; border-radius: 20px; }
+  .cel-event-gallery.multi-photo { gap: 8px; }
+  .cel-event-photo { border-radius: 12px; }
+  .cel-event-photo img { height: 55vw; }
+  .cel-page-nav { gap: 8px; }
+  .cel-page-nav .btn-royal,
+  .cel-page-nav .btn-outline { min-width: 0; padding: 12px 13px; font-size: 0.7rem; }
+  .cel-page-count { font-size: 0.68rem; }
+}
+
+
+/* ── Haldi Invitation Artwork ── */
+
+.haldi-artwork-page {
+  width: 100%;
+ height: 100vh;
+height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  padding: 0;
+  margin: 0;
+  background: #fff6d5;
+  overflow: hidden;
+}
+
+.haldi-artwork-frame {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  height: 100%;
+  overflow: hidden;
+  line-height: 0;
+  box-shadow: 0 8px 30px rgba(120, 78, 15, 0.12);
+}
+
+.haldi-artwork-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Floating flower petals */
+.haldi-floating-petals {
+  position: absolute;
+  inset: 8% 0 12%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.haldi-floating-petals span {
+  position: absolute;
+  top: -8%;
+  color: #ed91a9;
+  font-size: 18px;
+  opacity: 0;
+  animation: haldiPetalFall 8s linear infinite;
+}
+
+.haldi-floating-petals span:nth-child(1) {
+  left: 12%;
+  animation-delay: 0s;
+}
+
+.haldi-floating-petals span:nth-child(2) {
+  left: 34%;
+  animation-delay: 2s;
+}
+
+.haldi-floating-petals span:nth-child(3) {
+  left: 58%;
+  animation-delay: 4s;
+}
+
+.haldi-floating-petals span:nth-child(4) {
+  left: 78%;
+  animation-delay: 1s;
+}
+
+.haldi-floating-petals span:nth-child(5) {
+  left: 90%;
+  animation-delay: 5s;
+}
+
+@keyframes haldiPetalFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(650px) rotate(240deg);
+    opacity: 0;
+  }
+}
+
+/* Invisible clickable areas over artwork navigation */
+.haldi-artwork-prev,
+.haldi-artwork-next {
+  position: absolute;
+  bottom: 1%;
+  height: 7%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.haldi-artwork-prev {
+  left: 7%;
+  width: 28%;
+}
+
+.haldi-artwork-next {
+  right: 6%;
+  width: 35%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haldi-floating-petals span {
+    animation: none;
+  }
+}
+
+/* ── Sangeet Invitation Artwork ── */
+
+.sangeet-artwork-page {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  padding: 0;
+  margin: 0;
+  background: #17102d;
+  overflow: hidden;
+}
+
+.sangeet-artwork-frame {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  height: 100%;
+  overflow: hidden;
+  line-height: 0;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.35);
+}
+
+.sangeet-artwork-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Floating golden sparkles */
+.sangeet-floating-sparkles {
+  position: absolute;
+  inset: 8% 0 12%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sangeet-floating-sparkles span {
+  position: absolute;
+  top: -8%;
+  color: #f8d77a;
+  font-size: 17px;
+  opacity: 0;
+  animation: sangeetSparkleFall 9s linear infinite;
+}
+
+.sangeet-floating-sparkles span:nth-child(1) {
+  left: 12%;
+  animation-delay: 0s;
+}
+
+.sangeet-floating-sparkles span:nth-child(2) {
+  left: 30%;
+  animation-delay: 2s;
+}
+
+.sangeet-floating-sparkles span:nth-child(3) {
+  left: 48%;
+  animation-delay: 4s;
+}
+
+.sangeet-floating-sparkles span:nth-child(4) {
+  left: 67%;
+  animation-delay: 1s;
+}
+
+.sangeet-floating-sparkles span:nth-child(5) {
+  left: 82%;
+  animation-delay: 5s;
+}
+
+.sangeet-floating-sparkles span:nth-child(6) {
+  left: 94%;
+  animation-delay: 3s;
+}
+
+@keyframes sangeetSparkleFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(650px) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+/* Invisible clickable areas over artwork navigation */
+.sangeet-artwork-prev,
+.sangeet-artwork-next {
+  position: absolute;
+  bottom: 1%;
+  height: 7%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sangeet-artwork-prev {
+  left: 7%;
+  width: 28%;
+}
+
+.sangeet-artwork-next {
+  right: 6%;
+  width: 35%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sangeet-floating-sparkles span {
+    animation: none;
+  }
+}
+/* ── Wedding Ceremony Invitation Artwork ── */
+
+.wedding-artwork-page {
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 0 0 16px;
+  margin: 0;
+  background: #f8eee8;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.wedding-artwork-frame {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+  flex-shrink: 0;
+  overflow: hidden;
+  line-height: 0;
+  box-shadow: 0 8px 35px rgba(120, 78, 15, 0.15);
+}
+
+.wedding-artwork-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Invisible clickable areas */
+.wedding-artwork-prev,
+.wedding-artwork-next {
+  position: absolute;
+  bottom: 0;
+  height: 10%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.wedding-artwork-prev {
+  left: 7%;
+  width: 28%;
+}
+
+.wedding-artwork-next {
+  right: 6%;
+  width: 35%;
+}
+
+/* Next Page button below the artwork */
+.wedding-next-page-button {
+  display: block;
+  position: relative;
+  z-index: 5;
+  margin: 0 auto 12px;
+  padding: 13px 34px;
+  border: none;
+  border-radius: 30px;
+  background:#c08b45;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}

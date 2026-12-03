@@ -1,0 +1,23 @@
+HOW TO ADD YOUR COUPLE PHOTOGRAPH
+==================================
+
+1. Place your couple photo in this folder as:  public/images/couple.jpg
+
+2. Recommended specifications:
+   - Format: JPG or PNG
+   - Dimensions: 400 x 500 px (portrait orientation)
+   - File size: Under 300 KB for best performance
+
+3. The photo is referenced in:  src/pages/WeddingAnnouncement.tsx
+   Look for the img tag with src="/images/couple.jpg"
+   
+4. The current placeholder is an SVG silhouette of a bride and groom.
+   Once you add couple.jpg, uncomment the <img> tag and remove the SVG placeholder.
+
+5. For the palace video (HaveliEntrance page):
+   - Place your video at:  public/videos/palace.mp4
+   - Recommended: 1920x1080, MP4/H.264, 15-30 seconds, looping
+   - In HaveliEntrance.tsx, replace the CSS illustration with:
+     <video autoPlay muted loop playsInline className="cin-palace-video">
+       <source src="/videos/palace.mp4" type="video/mp4" />
+     </video>
